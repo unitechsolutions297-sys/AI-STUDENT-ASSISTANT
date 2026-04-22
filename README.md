@@ -53,3 +53,7 @@ An MVP student learning assistant with:
 - The app uses the OpenAI `openai` package and `gpt-4o-mini`.
 - Weakness tracking is saved in browser local storage.
 - Make sure `OPENAI_API_KEY` is configured before running.
+
+
+
+screenshots/Screenshot 2026-04-20 140638.png
