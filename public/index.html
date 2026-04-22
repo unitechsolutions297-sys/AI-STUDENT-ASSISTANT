@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Student Learning App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header>
+        <div class="brand">
+          <div>
+            <h1>AI Student Learning App</h1>
+            <p>Explain concepts, create quizzes, track weaknesses, and adapt to your learning style.</p>
+          </div>
+        </div>
+        <nav class="tabs">
+          <button class="tab-button active" data-target="dashboard-panel">Dashboard</button>
+          <button class="tab-button" data-target="explain-panel">Explain</button>
+          <button class="tab-button" data-target="quiz-panel">Quiz</button>
+          <button class="tab-button" data-target="weakness-panel">Weaknesses</button>
+          <button class="tab-button" data-target="adapt-panel">Learning Style</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="dashboard-panel" class="panel hidden">
+          <div class="results dashboard-grid">
+            <article>
+              <h2>Dashboard</h2>
+              <p id="dashboard-summary">Your learning activity summary will appear here.</p>
+            </article>
+            <article>
+              <h3>Last explanation</h3>
+              <p id="dashboard-explanation-topic">No explanation generated yet.</p>
+              <p id="dashboard-explanation-style"></p>
+            </article>
+            <article>
+              <h3>Quiz activity</h3>
+              <p id="dashboard-quiz-count">No quizzes generated yet.</p>
+              <p id="dashboard-last-quiz-style"></p>
+            </article>
+            <article>
+              <h3>Weakness tracker</h3>
+              <p id="dashboard-weakness-count">0 tracked weaknesses</p>
+              <p id="dashboard-last-weakness"></p>
+            </article>
+            <article>
+              <h3>Adaptive guidance</h3>
+              <p id="dashboard-adapt-style">No learning style guidance yet.</p>
+              <p id="dashboard-adapt-tip"></p>
+            </article>
+          </div>
+          <button id="refresh-dashboard" class="refresh-button">Refresh dashboard</button>
+        </section>
+
+        <section id="explain-panel" class="panel">
+          <form id="topic-form" class="card-form">
+            <label for="topic-input">Explain this topic:</label>
+            <input id="topic-input" name="topic" placeholder="e.g. photosynthesis" required />
+
+            <label for="explain-style">Learning style</label>
+            <select id="explain-style" name="style">
+              <option value="simple">Simple</option>
+              <option value="visual">Visual</option>
+              <option value="auditory">Auditory</option>
+              <option value="kinesthetic">Kinesthetic</option>
+            </select>
+
+            <button type="submit">Generate explanation</button>
+          </form>
+
+          <div id="explain-status" class="status"></div>
+
+          <section id="explain-results" class="results hidden">
+            <article>
+              <h2>Simple Explanation</h2>
+              <p id="result-explanation"></p>
+            </article>
+            <article>
+              <h2>Example</h2>
+              <p id="result-examples"></p>
+            </article>
+            <article>
+              <h2>Analogy</h2>
+              <p id="result-analogy"></p>
+            </article>
+          </section>
+        </section>
+
+        <section id="quiz-panel" class="panel hidden">
+          <form id="quiz-form-input" class="card-form">
+            <label for="notes-input">Enter notes to generate a quiz:</label>
+            <textarea id="notes-input" name="notes" rows="6" placeholder="Paste your study notes here"></textarea>
+
+            <label for="quiz-style">Learning style</label>
+            <select id="quiz-style" name="style">
+              <option value="simple">Simple</option>
+              <option value="visual">Visual</option>
+              <option value="auditory">Auditory</option>
+              <option value="kinesthetic">Kinesthetic</option>
+            </select>
+
+            <button type="button" id="generate-quiz-button">Generate quiz</button>
+          </form>
+
+          <div id="quiz-status" class="status"></div>
+
+          <form id="quiz-questions-form" class="results hidden">
+            <div id="quiz-questions"></div>
+            <button type="submit">Submit answers</button>
+          </form>
+
+          <div id="quiz-summary" class="status hidden"></div>
+        </section>
+
+        <section id="weakness-panel" class="panel hidden">
+          <div class="card-form">
+            <h2>Weakness Tracker</h2>
+            <p>Review topics where you missed quiz questions. Weaknesses will be saved in your browser.</p>
+            <button id="clear-weaknesses">Clear tracked weaknesses</button>
+          </div>
+          <div id="weakness-list" class="results"></div>
+        </section>
+
+        <section id="adapt-panel" class="panel hidden">
+          <form id="adapt-form" class="card-form">
+            <label for="adapt-style">Choose your learning style:</label>
+            <select id="adapt-style" name="style">
+              <option value="visual">Visual</option>
+              <option value="auditory">Auditory</option>
+              <option value="kinesthetic">Kinesthetic</option>
+              <option value="simple">Simple</option>
+            </select>
+            <button type="button" id="adapt-button">Get adaptive guidance</button>
+          </form>
+
+          <div id="adapt-status" class="status"></div>
+          <section id="adapt-results" class="results hidden">
+            <article>
+              <h2>Study recommendation</h2>
+              <p id="adapt-recommendation"></p>
+            </article>
+            <article>
+              <h2>Quick tip</h2>
+              <p id="adapt-tip"></p>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
